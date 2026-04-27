@@ -1,0 +1,24 @@
+{
+  "name": "bundler-circular-comparison",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build:webpack": "webpack",
+    "build:esbuild": "esbuild src/main.js --bundle --format=esm --outfile=dist-esbuild/main.js",
+    "build:rolldown": "rolldown -c rolldown.config.js",
+    "build:rollup": "rollup -c rollup.config.js",
+    "build:all": "pnpm build:webpack && pnpm build:esbuild && pnpm build:rolldown && pnpm build:rollup",
+    "run:webpack": "node dist-webpack/main.js",
+    "run:esbuild": "node dist-esbuild/main.js",
+    "run:rolldown": "node dist-rolldown/main.js",
+    "run:rollup": "node dist-rollup/main.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "rolldown": "1.0.0-rc.16",
+    "rollup": "^4.30.0",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
